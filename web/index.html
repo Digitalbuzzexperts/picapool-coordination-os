@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Picapool Coordination OS</title>
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div id="root"></div>
+<script>
+(async()=>{
+  const b64=(await (await fetch('./app.js.b64')).text()).trim();
+  const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const code=await new Response(stream).text();
+  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+  const s=document.createElement('script'); s.type='module'; s.src=url; document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
